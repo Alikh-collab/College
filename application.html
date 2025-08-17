@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Подача заявки - IT Колледж Казахстана</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">IT College</a>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Главная</a></li>
+                <li><a href="specialties.html" class="nav-link">Специальности</a></li>
+                <li><a href="grants.html" class="nav-link">Гранты</a></li>
+                <li><a href="application.html" class="nav-link user-link" style="display: none;">Подать заявку</a></li>
+                <li><a href="profile.html" class="nav-link user-link" style="display: none;">Профиль</a></li>
+                <li><a href="login.html" class="nav-link auth-link">Вход</a></li>
+                <li><a href="register.html" class="nav-link auth-link">Регистрация</a></li>
+                <li><a href="#" class="nav-link user-link" style="display: none;" onclick="logoutUser()">Выход</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <div class="form-container">
+            <h2 style="color: var(--primary-green); text-align: center; margin-bottom: 2rem;">Подача заявки на поступление</h2>
+            
+            <form id="applicationForm">
+                <div class="form-group">
+                    <label for="specialty">Выберите специальность:</label>
+                    <select id="specialty" name="specialty" required>
+                        <option value="">-- Выберите специальность --</option>
+                        <option value="Информационные системы">Информационные системы</option>
+                        <option value="Кибербезопасность">Кибербезопасность</option>
+                        <option value="Искусственный интеллект">Искусственный интеллект</option>
+                        <option value="Разработка игр">Разработка игр</option>
+                        <option value="Мобильная разработка">Мобильная разработка</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="educationType">Тип обучения:</label>
+                    <select id="educationType" name="educationType" required>
+                        <option value="">-- Выберите тип обучения --</option>
+                        <option value="Грантовое">Грантовое обучение</option>
+                        <option value="Платное">Платное обучение</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="previousEducation">Предыдущее образование:</label>
+                    <select id="previousEducation" name="previousEducation" required>
+                        <option value="">-- Выберите уровень образования --</option>
+                        <option value="Среднее общее">Среднее общее образование (11 классов)</option>
+                        <option value="Техническое и профессиональное">Техническое и профессиональное образование</option>
+                        <option value="Высшее">Высшее образование</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="gpa">Средний балл аттестата/диплома:</label>
+                    <input type="number" id="gpa" name="gpa" min="2" max="5" step="0.1" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="motivation">Мотивационное письмо:</label>
+                    <textarea id="motivation" name="motivation" rows="6" placeholder="Расскажите, почему вы хотите изучать выбранную специальность и почему выбрали наш колледж..." required></textarea>
+                </div>
+                
+                <button type="submit" class="btn">Подать заявку</button>
+            </form>
+            
+            <div style="margin-top: 2rem; padding: 1.5rem; background: var(--primary-black); border-radius: 10px; border: 1px solid var(--medium-gray);">
+                <h4 style="color: var(--primary-green); margin-bottom: 1rem;">📋 Требования для поступления:</h4>
+                <ul style="color: var(--light-gray); line-height: 1.8;">
+                    <li>Для грантового обучения: ЕНТ от 110 баллов</li>
+                    <li>Для платного обучения: ЕНТ от 75 баллов</li>
+                    <li>Средний балл аттестата не ниже 3.5</li>
+                    <li>Мотивационное письмо (обязательно)</li>
+                    <li>Медицинская справка формы 086-У</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 1.5rem; padding: 1.5rem; background: rgba(0, 255, 65, 0.1); border-radius: 10px; border: 1px solid var(--primary-green);">
+                <h4 style="color: var(--primary-green); margin-bottom: 1rem;">ℹ️ Важная информация:</h4>
+                <p style="color: var(--light-gray); line-height: 1.6;">
+                    После подачи заявки вы получите уведомление на email. Рассмотрение заявки занимает 3-5 рабочих дней. 
+                    При положительном решении вам будет отправлен список необходимых документов для зачисления.
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p>📍 г. Алматы, ул. Абая 150</p>
+                    <p>📞 +7 (727) 123-45-67</p>
+                    <p>✉️ info@itcollege.kz</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Специальности</h3>
+                    <a href="specialties.html">Информационные системы</a>
+                    <a href="specialties.html">Кибербезопасность</a>
+                    <a href="specialties.html">Искусственный интеллект</a>
+                    <a href="specialties.html">Разработка игр</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Поступление</h3>
+                    <a href="grants.html">Гранты и стипендии</a>
+                    <a href="application.html">Подать заявку</a>
+                    <a href="register.html">Регистрация</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Социальные сети</h3>
+                    <a href="#">Instagram</a>
+                    <a href="#">Facebook</a>
+                    <a href="#">LinkedIn</a>
+                    <a href="#">YouTube</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 IT Колледж Казахстана. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

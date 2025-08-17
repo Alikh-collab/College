@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация - IT Колледж Казахстана</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">IT College</a>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Главная</a></li>
+                <li><a href="specialties.html" class="nav-link">Специальности</a></li>
+                <li><a href="grants.html" class="nav-link">Гранты</a></li>
+                <li><a href="application.html" class="nav-link user-link" style="display: none;">Подать заявку</a></li>
+                <li><a href="profile.html" class="nav-link user-link" style="display: none;">Профиль</a></li>
+                <li><a href="login.html" class="nav-link auth-link">Вход</a></li>
+                <li><a href="register.html" class="nav-link auth-link">Регистрация</a></li>
+                <li><a href="#" class="nav-link user-link" style="display: none;" onclick="logoutUser()">Выход</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <div class="form-container">
+            <h2 style="color: var(--primary-green); text-align: center; margin-bottom: 2rem;">Регистрация</h2>
+            
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="fullName">Полное имя:</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Телефон:</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+7 777 123 45 67" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Пароль:</label>
+                    <input type="password" id="password" name="password" required minlength="6">
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirmPassword">Подтвердите пароль:</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required>
+                </div>
+                
+                <button type="submit" class="btn">Зарегистрироваться</button>
+            </form>
+            
+            <div style="text-align: center; margin-top: 2rem;">
+                <p style="color: var(--light-gray);">Уже есть аккаунт? 
+                    <a href="login.html" style="color: var(--primary-green); text-decoration: none;">Войти</a>
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p>📍 г. Алматы, ул. Абая 150</p>
+                    <p>📞 +7 (727) 123-45-67</p>
+                    <p>✉️ info@itcollege.kz</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Специальности</h3>
+                    <a href="specialties.html">Информационные системы</a>
+                    <a href="specialties.html">Кибербезопасность</a>
+                    <a href="specialties.html">Искусственный интеллект</a>
+                    <a href="specialties.html">Разработка игр</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Поступление</h3>
+                    <a href="grants.html">Гранты и стипендии</a>
+                    <a href="application.html">Подать заявку</a>
+                    <a href="register.html">Регистрация</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Социальные сети</h3>
+                    <a href="#">Instagram</a>
+                    <a href="#">Facebook</a>
+                    <a href="#">LinkedIn</a>
+                    <a href="#">YouTube</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 IT Колледж Казахстана. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Дополнительная валидация для формы регистрации
+        document.getElementById('registerForm').addEventListener('submit', function(event) {
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                event.preventDefault();
+                showNotification('Пароли не совпадают!', 'error');
+                document.getElementById('confirmPassword').style.borderColor = 'var(--error)';
+                return;
+            }
+            
+            if (password.length < 6) {
+                event.preventDefault();
+                showNotification('Пароль должен содержать минимум 6 символов!', 'error');
+                document.getElementById('password').style.borderColor = 'var(--error)';
+                return;
+            }
+        });
+        
+        // Сброс цвета границы при изменении пароля
+        document.getElementById('confirmPassword').addEventListener('input', function() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = this.value;
+            
+            if (password === confirmPassword) {
+                this.style.borderColor = 'var(--primary-green)';
+            } else {
+                this.style.borderColor = 'var(--error)';
+            }
+        });
+    </script>
+</body>
+</html>

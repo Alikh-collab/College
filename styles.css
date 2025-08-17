@@ -1,0 +1,796 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+@import url("https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Source+Code+Pro:wght@300;400;500;600;700&display=swap");
+
+:root {
+  --primary-black: #000000;
+  --secondary-black: #0d1117;
+  --dark-gray: #161b22;
+  --medium-gray: #21262d;
+  --light-gray: #30363d;
+  --primary-green: #00ff41;
+  --secondary-green: #39ff14;
+  --dark-green: #00cc33;
+  --accent-green: #00ff00;
+  --matrix-green: #008f11;
+  --white: #c9d1d9;
+  --success: #00ff41;
+  --error: #ff4444;
+  --warning: #ffaa00;
+}
+
+body {
+  font-family: "Fira Code", "Source Code Pro", monospace;
+  background: var(--primary-black);
+  color: var(--primary-green);
+  line-height: 1.6;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Навигация */
+.navbar {
+  background: rgba(13, 17, 23, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 1rem 0;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  border-bottom: 2px solid var(--primary-green);
+  font-family: "Fira Code", monospace;
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--primary-green);
+  text-decoration: none;
+  text-shadow: 0 0 10px var(--primary-green);
+  font-family: "Fira Code", monospace;
+}
+
+.logo::before {
+  content: "> ";
+  color: var(--accent-green);
+}
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+}
+
+.nav-link {
+  color: var(--white);
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+  position: relative;
+  font-family: "Fira Code", monospace;
+  border: 1px solid transparent;
+}
+
+.nav-link::before {
+  content: "$ ";
+  color: var(--primary-green);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.nav-link:hover::before {
+  opacity: 1;
+}
+
+.nav-link:hover {
+  color: var(--primary-green);
+  background: rgba(0, 255, 65, 0.1);
+  border: 1px solid var(--primary-green);
+  transform: translateY(-2px);
+  box-shadow: 0 0 15px rgba(0, 255, 65, 0.3);
+}
+
+.nav-link.active {
+  color: var(--primary-green);
+  background: rgba(0, 255, 65, 0.2);
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 4px;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background: var(--primary-green);
+  transition: 0.3s;
+}
+
+/* Основной контент */
+main {
+  margin-top: 80px;
+  min-height: calc(100vh - 160px);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* Герой секция */
+.hero {
+  background: var(--primary-black);
+  padding: 6rem 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 25% 25%, rgba(0, 255, 65, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(0, 255, 65, 0.05) 0%, transparent 50%);
+  animation: pulse 4s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.hero h1 {
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+  color: var(--primary-green);
+  text-shadow: 0 0 20px var(--primary-green);
+  font-family: "Fira Code", monospace;
+  font-weight: 700;
+}
+
+.hero h1::before {
+  font-size: 1rem;
+  display: block;
+  margin-bottom: 1rem;
+  color: var(--accent-green);
+}
+
+.hero p {
+  font-size: 1.3rem;
+  margin-bottom: 2rem;
+  color: var(--white);
+  font-family: "Source Code Pro", monospace;
+}
+
+/* Карточки */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  padding: 4rem 0;
+}
+
+.card {
+  background: var(--secondary-black);
+  border: 1px solid var(--primary-green);
+  border-radius: 0;
+  padding: 2rem;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  font-family: "Source Code Pro", monospace;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--primary-green), transparent);
+  animation: scan 2s linear infinite;
+}
+
+@keyframes scan {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.card:hover {
+  border-color: var(--accent-green);
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 255, 65, 0.3);
+  background: var(--dark-gray);
+}
+
+.card h3 {
+  color: var(--primary-green);
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+  font-family: "Fira Code", monospace;
+}
+
+.card h3::before {
+  content: "# ";
+  color: var(--accent-green);
+}
+
+.card p {
+  color: var(--white);
+  margin-bottom: 1rem;
+}
+
+/* Формы */
+.form-container {
+  max-width: 500px;
+  margin: 4rem auto;
+  background: var(--secondary-black);
+  padding: 3rem;
+  border: 2px solid var(--primary-green);
+  border-radius: 0;
+  position: relative;
+}
+
+.form-container::before {
+  content: "TERMINAL ACCESS";
+  position: absolute;
+  top: -1px;
+  left: 20px;
+  background: var(--secondary-black);
+  color: var(--primary-green);
+  padding: 0 10px;
+  font-family: "Fira Code", monospace;
+  font-size: 0.8rem;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--primary-green);
+  font-weight: 500;
+  font-family: "Fira Code", monospace;
+}
+
+.form-group label::before {
+  content: "$ ";
+  color: var(--accent-green);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 1rem;
+  background: var(--primary-black);
+  border: 1px solid var(--primary-green);
+  border-radius: 0;
+  color: var(--primary-green);
+  font-size: 1rem;
+  font-family: "Source Code Pro", monospace;
+  transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--accent-green);
+  box-shadow: 0 0 10px rgba(0, 255, 65, 0.5);
+  background: var(--dark-gray);
+}
+
+.btn {
+  background: transparent;
+  color: var(--primary-green);
+  padding: 1rem 2rem;
+  border: 2px solid var(--primary-green);
+  border-radius: 0;
+  font-weight: 500;
+  font-size: 1rem;
+  font-family: "Fira Code", monospace;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: "EXECUTE >> ";
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: var(--primary-green);
+  transition: left 0.3s ease;
+  z-index: -1;
+}
+
+.btn:hover::after {
+  left: 0;
+}
+
+.btn:hover {
+  color: var(--primary-black);
+  box-shadow: 0 0 20px var(--primary-green);
+}
+
+/* Таблицы */
+.table-container {
+  overflow-x: auto;
+  margin: 2rem 0;
+  border-radius: 10px;
+  border: 1px solid var(--primary-green);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--secondary-black);
+  font-family: "Source Code Pro", monospace;
+  border: 1px solid var(--primary-green);
+}
+
+th,
+td {
+  padding: 1rem;
+  text-align: left;
+  border: 1px solid var(--primary-green);
+}
+
+th {
+  background: var(--dark-gray);
+  color: var(--primary-green);
+  font-weight: 600;
+  font-family: "Fira Code", monospace;
+}
+
+th::before {
+  content: "# ";
+  color: var(--accent-green);
+}
+
+tr:hover {
+  background: rgba(0, 255, 65, 0.1);
+}
+
+/* Футер */
+.footer {
+  background: var(--primary-black);
+  padding: 3rem 0 1rem;
+  border-top: 2px solid var(--primary-green);
+  margin-top: 4rem;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.footer-section h3 {
+  color: var(--primary-green);
+  margin-bottom: 1rem;
+}
+
+.footer-section p,
+.footer-section a {
+  color: var(--white);
+  text-decoration: none;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.footer-section a:hover {
+  color: var(--primary-green);
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 2rem;
+  border-top: 1px solid var(--medium-gray);
+  color: var(--white);
+}
+
+/* Уведомления */
+.notification {
+  position: fixed;
+  top: 100px;
+  right: 20px;
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  color: var(--white);
+  font-weight: bold;
+  z-index: 1001;
+  transform: translateX(400px);
+  transition: transform 0.3s ease;
+}
+
+.notification.show {
+  transform: translateX(0);
+}
+
+.notification.success {
+  background: var(--success);
+  color: var(--primary-black);
+}
+
+.notification.error {
+  background: var(--error);
+}
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex;
+  }
+
+  .nav-menu {
+    position: fixed;
+    left: -100%;
+    top: 80px;
+    flex-direction: column;
+    background: rgba(0, 0, 0, 0.95);
+    width: 100%;
+    text-align: center;
+    transition: 0.3s;
+    padding: 2rem 0;
+    border-top: 2px solid var(--primary-green);
+  }
+
+  .nav-menu.active {
+    left: 0;
+  }
+
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+
+  .hero p {
+    font-size: 1.1rem;
+  }
+
+  .container {
+    padding: 0 1rem;
+  }
+
+  .cards-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .form-container {
+    margin: 2rem 1rem;
+    padding: 2rem;
+  }
+}
+
+/* Адаптивность для планшетов */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .hero h1 {
+    font-size: 3rem;
+  }
+
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .nav-container {
+    padding: 0 1.5rem;
+  }
+}
+
+/* Адаптивность для телевизоров и больших экранов */
+@media (min-width: 1400px) {
+  .container {
+    max-width: 1400px;
+  }
+
+  .hero h1 {
+    font-size: 4.5rem;
+  }
+
+  .hero p {
+    font-size: 1.5rem;
+  }
+
+  .cards-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+  }
+
+  .nav-container {
+    max-width: 1400px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .container {
+    max-width: 1600px;
+  }
+
+  .hero h1 {
+    font-size: 5rem;
+  }
+
+  .cards-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Анимации загрузки */
+.fade-in {
+  animation: fadeIn 0.8s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slide-in {
+  animation: slideIn 0.6s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Скрытые элементы */
+.hidden {
+  display: none;
+}
+
+/* Профиль пользователя */
+.profile-info {
+  background: linear-gradient(135deg, var(--secondary-black) 0%, var(--dark-gray) 100%);
+  padding: 2rem;
+  border-radius: 15px;
+  border: 2px solid var(--medium-gray);
+  margin-bottom: 2rem;
+}
+
+.profile-info h2 {
+  color: var(--primary-green);
+  margin-bottom: 1rem;
+}
+
+.applications-list {
+  background: linear-gradient(135deg, var(--secondary-black) 0%, var(--dark-gray) 100%);
+  padding: 2rem;
+  border-radius: 15px;
+  border: 2px solid var(--medium-gray);
+}
+
+.application-item {
+  background: var(--primary-black);
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  border-left: 4px solid var(--primary-green);
+}
+
+.application-item h4 {
+  color: var(--primary-green);
+  margin-bottom: 0.5rem;
+}
+
+.status {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.status.pending {
+  background: var(--warning);
+  color: var(--primary-black);
+}
+
+.status.approved {
+  background: var(--success);
+  color: var(--primary-black);
+}
+
+.status.rejected {
+  background: var(--error);
+  color: var(--white);
+}
+
+/* Matrix falling code background */
+.matrix-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.matrix-bg canvas {
+  display: block;
+}
+
+/* Terminal cursor animation */
+.terminal-cursor::after {
+  content: "█";
+  animation: blink 1s infinite;
+  color: var(--primary-green);
+}
+
+@keyframes blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Typing animation for text */
+.typewriter {
+  overflow: hidden;
+  border-right: 2px solid var(--primary-green);
+  white-space: nowrap;
+  margin: 0 auto;
+  animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+}
+
+@keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes blink-caret {
+  from,
+  to {
+    border-color: transparent;
+  }
+  50% {
+    border-color: var(--primary-green);
+  }
+}
+
+/* Terminal-style CTA button */
+.cta-button {
+  display: inline-block;
+  background: transparent;
+  color: var(--primary-green);
+  padding: 1rem 2rem;
+  text-decoration: none;
+  border: 2px solid var(--primary-green);
+  border-radius: 0;
+  font-weight: 500;
+  font-size: 1.1rem;
+  font-family: "Fira Code", monospace;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-button::before {
+  content: ">> ";
+  margin-right: 0.5rem;
+}
+
+.cta-button::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: var(--primary-green);
+  transition: left 0.3s ease;
+  z-index: -1;
+}
+
+.cta-button:hover::after {
+  left: 0;
+}
+
+.cta-button:hover {
+  color: var(--primary-black);
+  box-shadow: 0 0 20px var(--primary-green);
+}
+
+/* Matrix digital rain effect */
+.matrix-rain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Terminal loading animation */
+.loading {
+  display: inline-block;
+}
+
+.loading::after {
+  content: "";
+  animation: dots 1.5s steps(4, end) infinite;
+}
+
+@keyframes dots {
+  0%,
+  20% {
+    content: "";
+  }
+  40% {
+    content: ".";
+  }
+  60% {
+    content: "..";
+  }
+  80%,
+  100% {
+    content: "...";
+  }
+}

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Гранты и стипендии - IT Колледж Казахстана</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">IT College</a>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Главная</a></li>
+                <li><a href="specialties.html" class="nav-link">Специальности</a></li>
+                <li><a href="grants.html" class="nav-link">Гранты</a></li>
+                <li><a href="application.html" class="nav-link user-link" style="display: none;">Подать заявку</a></li>
+                <li><a href="profile.html" class="nav-link user-link" style="display: none;">Профиль</a></li>
+                <li><a href="login.html" class="nav-link auth-link">Вход</a></li>
+                <li><a href="register.html" class="nav-link auth-link">Регистрация</a></li>
+                <li><a href="#" class="nav-link user-link" style="display: none;" onclick="logoutUser()">Выход</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero" style="padding: 2rem 0;">
+            <div class="container">
+                <h1>Гранты и стипендии</h1>
+                <p>Финансовая поддержка для талантливых студентов</p>
+            </div>
+        </section>
+
+        <section class="container">
+            <h2 style="color: var(--primary-green); text-align: center; margin-bottom: 2rem;">Сравнение грантового и платного обучения</h2>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Критерий</th>
+                            <th>Грантовое обучение</th>
+                            <th>Платное обучение</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Стоимость обучения</td>
+                            <td style="color: var(--primary-green);">Бесплатно</td>
+                            <td>450,000 тенге/год</td>
+                        </tr>
+                        <tr>
+                            <td>Количество мест</td>
+                            <td>150 мест</td>
+                            <td>300 мест</td>
+                        </tr>
+                        <tr>
+                            <td>Требования к поступлению</td>
+                            <td>ЕНТ от 110 баллов</td>
+                            <td>ЕНТ от 75 баллов</td>
+                        </tr>
+                        <tr>
+                            <td>Стипендия</td>
+                            <td style="color: var(--primary-green);">До 50,000 тенге/месяц</td>
+                            <td>Не предусмотрена</td>
+                        </tr>
+                        <tr>
+                            <td>Дополнительные льготы</td>
+                            <td style="color: var(--primary-green);">Общежитие, питание</td>
+                            <td>Скидки на доп. курсы</td>
+                        </tr>
+                        <tr>
+                            <td>Обязательства</td>
+                            <td>Отработка 3 года в РК</td>
+                            <td>Нет обязательств</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="container">
+            <h2 style="color: var(--primary-green); text-align: center; margin: 3rem 0;">Распределение грантов по специальностям</h2>
+            
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Информационные системы</h3>
+                    <div style="font-size: 2rem; color: var(--primary-green); margin: 1rem 0;">40 мест</div>
+                    <p>Самая популярная специальность с высоким спросом на рынке труда</p>
+                </div>
+                <div class="card">
+                    <h3>Кибербезопасность</h3>
+                    <div style="font-size: 2rem; color: var(--primary-green); margin: 1rem 0;">35 мест</div>
+                    <p>Растущая область с отличными перспективами карьерного роста</p>
+                </div>
+                <div class="card">
+                    <h3>Искусственный интеллект</h3>
+                    <div style="font-size: 2rem; color: var(--primary-green); margin: 1rem 0;">30 мест</div>
+                    <p>Инновационное направление будущего</p>
+                </div>
+                <div class="card">
+                    <h3>Разработка игр</h3>
+                    <div style="font-size: 2rem; color: var(--primary-green); margin: 1rem 0;">25 мест</div>
+                    <p>Творческая специальность с международными возможностями</p>
+                </div>
+                <div class="card">
+                    <h3>Мобильная разработка</h3>
+                    <div style="font-size: 2rem; color: var(--primary-green); margin: 1rem 0;">20 мест</div>
+                    <p>Быстрорастущая сфера мобильных технологий</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="container">
+            <div class="form-container">
+                <h2 style="color: var(--primary-green); text-align: center; margin-bottom: 2rem;">Дополнительные стипендии и льготы</h2>
+                
+                <div class="cards-grid" style="grid-template-columns: 1fr; gap: 1.5rem;">
+                    <div style="background: var(--primary-black); padding: 1.5rem; border-radius: 10px; border: 2px solid var(--primary-green);">
+                        <h4 style="color: var(--primary-green); margin-bottom: 1rem;">🏆 Стипендия за отличную учебу</h4>
+                        <p><strong>Размер:</strong> 30,000 тенге/месяц</p>
+                        <p><strong>Условия:</strong> Средний балл не ниже 4.5</p>
+                    </div>
+                    
+                    <div style="background: var(--primary-black); padding: 1.5rem; border-radius: 10px; border: 2px solid var(--secondary-green);">
+                        <h4 style="color: var(--primary-green); margin-bottom: 1rem;">🎯 Стипендия за научную деятельность</h4>
+                        <p><strong>Размер:</strong> 25,000 тенге/месяц</p>
+                        <p><strong>Условия:</strong> Участие в научных проектах</p>
+                    </div>
+                    
+                    <div style="background: var(--primary-black); padding: 1.5rem; border-radius: 10px; border: 2px solid var(--dark-green);">
+                        <h4 style="color: var(--primary-green); margin-bottom: 1rem;">🏅 Социальная стипендия</h4>
+                        <p><strong>Размер:</strong> 20,000 тенге/месяц</p>
+                        <p><strong>Условия:</strong> Для студентов из малообеспеченных семей</p>
+                    </div>
+                    
+                    <div style="background: var(--primary-black); padding: 1.5rem; border-radius: 10px; border: 2px solid var(--accent-green);">
+                        <h4 style="color: var(--primary-green); margin-bottom: 1rem;">🌟 Именная стипендия</h4>
+                        <p><strong>Размер:</strong> 50,000 тенге/месяц</p>
+                        <p><strong>Условия:</strong> Для лучших студентов курса</p>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 2rem;">
+                    <a href="application.html" class="cta-button">Подать заявку на грант</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p>📍 г. Алматы, ул. Абая 150</p>
+                    <p>📞 +7 (727) 123-45-67</p>
+                    <p>✉️ info@itcollege.kz</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Специальности</h3>
+                    <a href="specialties.html">Информационные системы</a>
+                    <a href="specialties.html">Кибербезопасность</a>
+                    <a href="specialties.html">Искусственный интеллект</a>
+                    <a href="specialties.html">Разработка игр</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Поступление</h3>
+                    <a href="grants.html">Гранты и стипендии</a>
+                    <a href="application.html">Подать заявку</a>
+                    <a href="register.html">Регистрация</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Социальные сети</h3>
+                    <a href="#">Instagram</a>
+                    <a href="#">Facebook</a>
+                    <a href="#">LinkedIn</a>
+                    <a href="#">YouTube</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 IT Колледж Казахстана. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

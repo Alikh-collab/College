@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Колледж Казахстана - Главная</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">IT College</a>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Главная</a></li>
+                <li><a href="specialties.html" class="nav-link">Специальности</a></li>
+                <li><a href="grants.html" class="nav-link">Гранты</a></li>
+                <li><a href="application.html" class="nav-link user-link" style="display: none;">Подать заявку</a></li>
+                <li><a href="profile.html" class="nav-link user-link" style="display: none;">Профиль</a></li>
+                <li><a href="login.html" class="nav-link auth-link">Вход</a></li>
+                <li><a href="register.html" class="nav-link auth-link">Регистрация</a></li>
+                <li><a href="#" class="nav-link user-link" style="display: none;" onclick="logoutUser()">Выход</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <div class="container">
+                    <h1>IT Колледж Казахстана</h1>
+                    <p>Ведущее учебное заведение по подготовке IT-специалистов в Казахстане</p>
+                    <a href="specialties.html" class="cta-button">Выбрать специальность</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="container">
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>🎓 Качественное образование</h3>
+                    <p>Современные программы обучения, соответствующие международным стандартам и требованиям IT-индустрии</p>
+                </div>
+                <div class="card">
+                    <h3>💼 Трудоустройство</h3>
+                    <p>95% выпускников трудоустраиваются в течение 6 месяцев после окончания обучения</p>
+                </div>
+                <div class="card">
+                    <h3>🏆 Гранты и стипендии</h3>
+                    <p>Доступны государственные гранты и стипендии для лучших студентов</p>
+                </div>
+                <div class="card">
+                    <h3>🔬 Современное оборудование</h3>
+                    <p>Лаборатории с новейшим оборудованием и программным обеспечением</p>
+                </div>
+                <div class="card">
+                    <h3>👨‍🏫 Опытные преподаватели</h3>
+                    <p>Преподаватели-практики с многолетним опытом работы в IT-сфере</p>
+                </div>
+                <div class="card">
+                    <h3>🌐 Международные связи</h3>
+                    <p>Партнерство с ведущими IT-компаниями и зарубежными университетами</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="container">
+            <h2 style="text-align: center; color: var(--primary-green); margin: 3rem 0;">Статистика поступления</h2>
+            <div class="cards-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                <div class="card" style="text-align: center;">
+                    <h3 style="font-size: 2.5rem; margin-bottom: 0.5rem;">150</h3>
+                    <p>Грантовых мест</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <h3 style="font-size: 2.5rem; margin-bottom: 0.5rem;">300</h3>
+                    <p>Платных мест</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <h3 style="font-size: 2.5rem; margin-bottom: 0.5rem;">5</h3>
+                    <p>IT специальностей</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <h3 style="font-size: 2.5rem; margin-bottom: 0.5rem;">95%</h3>
+                    <p>Трудоустройство</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p>📍 г. Алматы, ул. Абая 150</p>
+                    <p>📞 +7 (727) 123-45-67</p>
+                    <p>✉️ info@itcollege.kz</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Специальности</h3>
+                    <a href="specialties.html">Информационные системы</a>
+                    <a href="specialties.html">Кибербезопасность</a>
+                    <a href="specialties.html">Искусственный интеллект</a>
+                    <a href="specialties.html">Разработка игр</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Поступление</h3>
+                    <a href="grants.html">Гранты и стипендии</a>
+                    <a href="application.html">Подать заявку</a>
+                    <a href="register.html">Регистрация</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Социальные сети</h3>
+                    <a href="#">Instagram</a>
+                    <a href="#">Facebook</a>
+                    <a href="#">LinkedIn</a>
+                    <a href="#">YouTube</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 IT Колледж Казахстана. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
